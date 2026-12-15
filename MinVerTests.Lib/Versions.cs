@@ -140,7 +140,7 @@ git tag 1.3.0 -a -m '.'
         _ = Directory.CreateDirectory(gitPath);
 
         // act
-        var result = MinVer.Lib.Git.TryFindGitRepository(path, out var gitRepoPath, NullLogger.Instance);
+        var result = MinVer.Lib.Git.TryFindGitRepository(path, out var gitRepoPath);
 
         // assert
         Assert.True(result);
@@ -161,7 +161,7 @@ git tag 1.3.0 -a -m '.'
         _ = Directory.CreateDirectory(subfolderPath);
 
         // act
-        var result = MinVer.Lib.Git.TryFindGitRepository(subfolderPath, out var gitRepoPath, NullLogger.Instance);
+        var result = MinVer.Lib.Git.TryFindGitRepository(subfolderPath, out var gitRepoPath);
 
         // assert
         Assert.True(result);
@@ -182,7 +182,7 @@ git tag 1.3.0 -a -m '.'
         _ = Directory.CreateDirectory(deepSubfolderPath);
 
         // act
-        var result = MinVer.Lib.Git.TryFindGitRepository(deepSubfolderPath, out var gitRepoPath, NullLogger.Instance);
+        var result = MinVer.Lib.Git.TryFindGitRepository(deepSubfolderPath, out var gitRepoPath);
 
         // assert
         Assert.True(result);
@@ -197,7 +197,7 @@ git tag 1.3.0 -a -m '.'
         EnsureEmptyDirectory(path);
 
         // act
-        var result = MinVer.Lib.Git.TryFindGitRepository(path, out var gitRepoPath, NullLogger.Instance);
+        var result = MinVer.Lib.Git.TryFindGitRepository(path, out var gitRepoPath);
 
         // assert
         Assert.False(result);
@@ -207,7 +207,7 @@ git tag 1.3.0 -a -m '.'
     [Fact]
     public static async Task TryFindGitRepository_GitFileInsteadOfDirectory_ReturnsTrue()
     {
-        // arrange  
+        // arrange
         var path = MethodBase.GetCurrentMethod().GetTestDirectory();
         EnsureEmptyDirectory(path);
 
@@ -215,7 +215,7 @@ git tag 1.3.0 -a -m '.'
         await File.WriteAllTextAsync(gitFilePath, "gitdir: ../../../.git");
 
         // act
-        var result = MinVer.Lib.Git.TryFindGitRepository(path, out var gitRepoPath, NullLogger.Instance);
+        var result = MinVer.Lib.Git.TryFindGitRepository(path, out var gitRepoPath);
 
         // assert
         Assert.True(result);

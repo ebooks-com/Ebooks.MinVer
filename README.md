@@ -11,7 +11,7 @@ This fork intentionally deviates from vanilla MinVer in several ways:
 - Height calculations have been modified so that versions will use the maximum height of the two merge lines - prevents unintended version number regressions.
 - The `MinVer` package is renamed to `Ebooks.MinVer` to avoid conflicts with the original package.
 
-## Thanks 
+## Thanks
 
 eBooks.com would like to thank the following people for their contributions to the original MinVer project:
 

@@ -11,9 +11,8 @@ internal static class Git
     /// </summary>
     /// <param name="startPath">The starting path to search from.</param>
     /// <param name="gitRepoPath">The root directory of the Git repository if found; otherwise, null.</param>
-    /// <param name="log">The logger to use for logging.</param>
     /// <returns></returns>
-    public static bool TryFindGitRepository(string startPath, [NotNullWhen(returnValue: true)] out string? gitRepoPath, ILogger log)
+    public static bool TryFindGitRepository(string startPath, [NotNullWhen(returnValue: true)] out string? gitRepoPath)
     {
         gitRepoPath = null;
 
@@ -46,7 +45,7 @@ internal static class Git
     /// <param name="directory">The directory to check.</param>
     /// <param name="log">The logger to use for logging.</param>
     /// <returns></returns>
-    public static bool IsGitTracked(string directory, ILogger log) => TryFindGitRepository(directory, out var gitRepoPath, log) && GitCommand.TryRun("status --short", gitRepoPath, log, out _);
+    public static bool IsGitTracked(string directory, ILogger log) => TryFindGitRepository(directory, out var gitRepoPath) && GitCommand.TryRun("status --short", gitRepoPath, log, out _);
 
     /// <summary>
     /// Gets the HEAD commit of the Git repository that contains the specified directory.
@@ -59,7 +58,7 @@ internal static class Git
     {
         head = null;
 
-        if (!TryFindGitRepository(directory, out var gitRepoPath, log))
+        if (!TryFindGitRepository(directory, out var gitRepoPath))
         {
             return false;
         }
@@ -96,7 +95,7 @@ internal static class Git
     /// <param name="directory"></param>
     /// <param name="log"></param>
     /// <returns></returns>
-    public static IEnumerable<(string Name, string Sha)> GetTags(string directory, ILogger log) => !TryFindGitRepository(directory, out var gitRepoPath, log)
+    public static IEnumerable<(string Name, string Sha)> GetTags(string directory, ILogger log) => !TryFindGitRepository(directory, out var gitRepoPath)
             ? []
             : (IEnumerable<(string Name, string Sha)>)(GitCommand.TryRun("show-ref --tags --dereference", gitRepoPath, log, out var output)
             ? output
@@ -116,7 +115,7 @@ internal static class Git
     {
         branchName = null;
 
-        if (!TryFindGitRepository(directory, out var gitRepoPath, log))
+        if (!TryFindGitRepository(directory, out var gitRepoPath))
         {
             _ = log.IsDebugEnabled && log.Debug("No git repository found for getting branch name.");
             return false;
