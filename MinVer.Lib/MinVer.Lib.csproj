@@ -6,7 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NuGet.Versioning" Version="6.13.1" />
+    <PackageReference Include="NuGet.Versioning" Version="7.9.1" />
     <InternalsVisibleTo Include="MinVerTests.Lib" />
   </ItemGroup>
 

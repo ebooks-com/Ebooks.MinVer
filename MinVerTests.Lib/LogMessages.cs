@@ -116,6 +116,7 @@ git tag 1.0.0-foo.1
         var shas = (await ReadAsync("git", "log --pretty=format:\"%H\"", path))
             .StandardOutput
             .ToNonEmptyLines()
+            .AsEnumerable()
             .Reverse()
             .ToList();
 
