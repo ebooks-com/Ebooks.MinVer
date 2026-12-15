@@ -6,6 +6,7 @@ using Xunit;
 using Git = MinVerTests.Infra.Git;
 
 namespace MinVerTests.Lib;
+
 public class VersionerTest
 {
     private const string MainBranchName = "main";

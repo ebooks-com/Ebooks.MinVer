@@ -3,6 +3,7 @@ using System.Reflection;
 using Xunit;
 
 namespace MinVerTests.Packages;
+
 public class Merge
 {
     [Fact]
