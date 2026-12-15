@@ -1,8 +1,8 @@
 using Microsoft.Extensions.FileSystemGlobbing;
 using System.Diagnostics;
 using System.IO.Compression;
-using System.Reflection;
-using System.Runtime.Loader;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 
 namespace MinVerTests.Infra;
 
@@ -197,21 +197,46 @@ public static class Sdk
 
     private static (Version Version, string InformationalVersion) GetAssemblyVersions(string assemblyFileName)
     {
-        var assemblyLoadContext = new AssemblyLoadContext(default, true);
-        var assembly = assemblyLoadContext.LoadFromAssemblyPath(assemblyFileName);
+        using var stream = File.OpenRead(assemblyFileName);
+        using var peReader = new PEReader(stream);
+        var metadataReader = peReader.GetMetadataReader();
+        var assemblyDefinition = metadataReader.GetAssemblyDefinition();
 
-        try
-        {
-            var version = assembly.GetName().Version ?? throw new InvalidOperationException("The assembly version is null.");
-            var informationalVersion =
-                assembly.GetCustomAttributes().OfType<AssemblyInformationalVersionAttribute>().FirstOrDefault()?.InformationalVersion ??
-                throw new InvalidOperationException("The assembly has no informational version.");
+        var informationalVersion =
+            assemblyDefinition.GetCustomAttributes()
+                .Select(metadataReader.GetCustomAttribute)
+                .Where(attribute => IsInformationalVersionAttribute(metadataReader, attribute))
+                .Select(attribute => ReadStringArgument(metadataReader, attribute))
+                .FirstOrDefault() ??
+            throw new InvalidOperationException("The assembly has no informational version.");
 
-            return (version, informationalVersion);
-        }
-        finally
+        return (assemblyDefinition.Version, informationalVersion);
+    }
+
+    private static bool IsInformationalVersionAttribute(MetadataReader metadataReader, CustomAttribute attribute)
+    {
+        if (attribute.Constructor.Kind != HandleKind.MemberReference)
         {
-            assemblyLoadContext.Unload();
+            return false;
         }
+
+        var constructor = metadataReader.GetMemberReference((MemberReferenceHandle)attribute.Constructor);
+        if (constructor.Parent.Kind != HandleKind.TypeReference)
+        {
+            return false;
+        }
+
+        var attributeType = metadataReader.GetTypeReference((TypeReferenceHandle)constructor.Parent);
+        return metadataReader.StringComparer.Equals(attributeType.Namespace, "System.Reflection")
+            && metadataReader.StringComparer.Equals(attributeType.Name, nameof(System.Reflection.AssemblyInformationalVersionAttribute));
+    }
+
+    private static string? ReadStringArgument(MetadataReader metadataReader, CustomAttribute attribute)
+    {
+        const int customAttributePrologSize = sizeof(ushort);
+
+        var valueReader = metadataReader.GetBlobReader(attribute.Value);
+        valueReader.Offset = customAttributePrologSize;
+        return valueReader.ReadSerializedString();
     }
 }
