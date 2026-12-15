@@ -23,7 +23,8 @@
     <DotNetPath Condition=" '$(DotNetPath)' == '' ">dotnet</DotNetPath>
   </PropertyGroup>
 
-  <Target Name="_MinVerClean" BeforeTargets="Clean" DependsOnTargets="MinVer" Condition="'$(GeneratePackageOnBuild)' == 'true'" />
+  <!-- Known limitation: _MinVerClean depends on NuGet's private _GetRestoreProjectStyle target to set PackageReferenceCompatibleProjectStyle. Starting with the .NET 10 SDK, _GetOutputItemsFromPack requires that property to be true to list the .nupkg files for _CleanPackageFiles. -->
+  <Target Name="_MinVerClean" BeforeTargets="Clean" DependsOnTargets="MinVer;_GetRestoreProjectStyle" Condition="'$(GeneratePackageOnBuild)' == 'true'" />
 
   <Target Name="MinVer" BeforeTargets="BeforeCompile;GetAssemblyVersion;CoreCompile" Condition="'$(DesignTimeBuild)' != 'true' AND '$(MinVerSkip)' != 'true'">
     <Error Condition="'$(UsingMicrosoftNETSdk)' != 'true'" Code="MINVER0001" Text="MinVer only works in SDK-style projects." />
