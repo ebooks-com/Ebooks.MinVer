@@ -29,6 +29,7 @@ file_header_template                                                      = unse
 indent_size                                                               = 4
 
 [*.sln]
+charset                                                                   = utf-8-bom
 indent_size                                                               = 1
 indent_style                                                              = tab
 

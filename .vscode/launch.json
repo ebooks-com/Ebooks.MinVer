@@ -6,9 +6,7 @@
       "type": "coreclr",
       "request": "launch",
       "program": "${workspaceFolder}/targets/bin/Debug/net10.0/Targets.dll",
-      "args": [
-        "default"
-      ],
+      "args": ["default"],
       "console": "internalConsole"
     },
     {
