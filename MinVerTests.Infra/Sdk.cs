@@ -177,7 +177,7 @@ public static class Sdk
     {
         var extractedDirectoryName = Path.Combine(Path.GetDirectoryName(fileName) ?? "", Path.GetFileNameWithoutExtension(fileName));
 
-        ZipFile.ExtractToDirectory(fileName, extractedDirectoryName);
+        await ZipFile.ExtractToDirectoryAsync(fileName, extractedDirectoryName).ConfigureAwait(false);
 
         var nuspecFileName = Directory.EnumerateFiles(extractedDirectoryName, "*.nuspec").First();
 
