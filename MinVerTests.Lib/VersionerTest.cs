@@ -40,7 +40,6 @@ public class VersionerTest
 
         // Create initial commit and push to remote
         await Sdk.CreateProject(localRepository, ensureEmptyDirectory: false);
-        await Git.AddAsync(localRepository, "*");
         await Git.Commit(localRepository);
         await Git.Tag(localRepository, expectedVersion);
         await Git.PushAsync(localRepository, RemoteName, MainBranchName);
@@ -101,7 +100,6 @@ public class VersionerTest
 
         // Create initial commit and push to remote
         await Sdk.CreateProject(localRepository, ensureEmptyDirectory: false);
-        await Git.AddAsync(localRepository, "*");
         await Git.Commit(localRepository);
         await Git.Tag(localRepository, expectedVersion);
         await Git.PushAsync(localRepository, RemoteName, MainBranchName);
@@ -166,7 +164,6 @@ public class VersionerTest
 
         // Create initial commit and push to remote
         await Sdk.CreateProject(localRepository, ensureEmptyDirectory: false);
-        await Git.AddAsync(localRepository, "*");
         await Git.Commit(localRepository);
         await Git.Tag(localRepository, "0.0.1");
         await Git.PushAsync(localRepository, remoteName, mainBranchName);
@@ -233,7 +230,6 @@ public class VersionerTest
 
         // Create initial commit and push to remote
         await Sdk.CreateProject(localRepository, ensureEmptyDirectory: false);
-        await Git.AddAsync(localRepository, "*");
         await Git.Commit(localRepository);
         await Git.Tag(localRepository, "0.0.1");
         await Git.PushAsync(localRepository, remoteName, mainBranchName);

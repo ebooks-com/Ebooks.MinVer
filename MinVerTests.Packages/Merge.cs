@@ -34,7 +34,6 @@ public class Merge
 
         // Create initial commit and push to remote
         await Sdk.CreateProject(localRepository, ensureEmptyDirectory: false);
-        await Git.AddAsync(localRepository, "*");
         await Git.Commit(localRepository);
         await Git.Tag(localRepository, "0.0.1");
         await Git.PushAsync(localRepository, remoteName, mainBranchName);
@@ -102,7 +101,6 @@ public class Merge
 
         // Create initial commit and push to remote
         await Sdk.CreateProject(localRepository, ensureEmptyDirectory: false);
-        await Git.AddAsync(localRepository, "*");
         await Git.Commit(localRepository);
         await Git.Tag(localRepository, "0.0.1");
         await Git.PushAsync(localRepository, remoteName, mainBranchName);
@@ -173,7 +171,6 @@ public class Merge
 
         // Create initial commit and push to remote
         await Sdk.CreateProject(localRepository, ensureEmptyDirectory: false);
-        await Git.AddAsync(localRepository, "*");
         await Git.Commit(localRepository);
         await Git.Tag(localRepository, "0.0.1");
         await Git.PushAsync(localRepository, remoteName, mainBranchName);

@@ -81,7 +81,4 @@ public static class Git
 
     public static Task Fetch(string path, string remoteName) =>
         CommandEx.ReadLoggedAsync("git", $"fetch {remoteName}", path);
-
-    public static Task AddAsync(string path, string pattern) =>
-        CommandEx.ReadLoggedAsync("git", $"add {pattern}", path);
 }
