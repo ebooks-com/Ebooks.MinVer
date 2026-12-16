@@ -2,3 +2,7 @@ rules:
   use-trusted-publishing:
     ignore:
       - release.yml
+  unpinned-uses:
+    config:
+      policies:
+        "ebooks-com/*": ref-pin

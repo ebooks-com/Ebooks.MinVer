@@ -3,7 +3,8 @@ on:
   push:
     branches: [main, release-*]
   pull_request:
-permissions: read-all
+permissions:
+  contents: read
 env:
   DOTNET_NOLOGO: true
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
@@ -54,3 +55,13 @@ jobs:
         with:
           name: NuGet packages
           path: ./**/*.nupkg
+  dependabot-auto-merge:
+    needs: ci
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: ebooks-com/Ebooks.Core.Build/.github/workflows/dependabot-auto-merge.yml@main
+    secrets:
+      AUTOMERGE_APP_CLIENT_ID: ${{ secrets.AUTOMERGE_APP_CLIENT_ID }}
+      AUTOMERGE_APP_PRIVATE_KEY: ${{ secrets.AUTOMERGE_APP_PRIVATE_KEY }}
