@@ -27,9 +27,14 @@ public static class Git
         }
 
         _ = bare
-            ? await CommandEx.ReadLoggedAsync("git", "init --bare", path).ConfigureAwait(false)
+            ? await CommandEx.ReadLoggedAsync("git", $"init --bare --initial-branch={branchName}", path).ConfigureAwait(false)
             : await CommandEx.ReadLoggedAsync("git", $"init --initial-branch={branchName}", path).ConfigureAwait(false);
 
+        await ConfigureAsync(path).ConfigureAwait(false);
+    }
+
+    private static async Task ConfigureAsync(string path)
+    {
         _ = await CommandEx.ReadLoggedAsync("git", "config user.email johndoe@tempuri.org", path).ConfigureAwait(false);
         _ = await CommandEx.ReadLoggedAsync("git", "config user.name John Doe", path).ConfigureAwait(false);
         _ = await CommandEx.ReadLoggedAsync("git", "config commit.gpgsign false", path).ConfigureAwait(false);
@@ -68,8 +73,11 @@ public static class Git
     public static Task MergeAsync(string path, string name) =>
         CommandEx.ReadLoggedAsync("git", $"merge {name}", path);
 
-    public static Task CloneAsync(string path, string remoteRepository) =>
-        CommandEx.ReadLoggedAsync("git", $"clone {remoteRepository} .", path);
+    public static async Task CloneAsync(string path, string remoteRepository)
+    {
+        _ = await CommandEx.ReadLoggedAsync("git", $"clone {remoteRepository} .", path).ConfigureAwait(false);
+        await ConfigureAsync(path).ConfigureAwait(false);
+    }
 
     public static Task Fetch(string path, string remoteName) =>
         CommandEx.ReadLoggedAsync("git", $"fetch {remoteName}", path);
