@@ -83,7 +83,9 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          read -r state merge_state head <<< "$(gh pr view "$PR_URL" --json state,mergeStateStatus,headRefOid --jq '"\(.state) \(.mergeStateStatus) \(.headRefOid)"')"
+          pr_status="$(gh pr view "$PR_URL" --json state,mergeStateStatus,headRefOid \
+            --jq '"\(.state) \(.mergeStateStatus) \(.headRefOid)"')"
+          read -r state merge_state head <<< "$pr_status"
           if [ "$state" != OPEN ] || [ "$head" != "$HEAD_SHA" ] || [ "$merge_state" = DIRTY ]; then
             echo "::notice::Not merged: pull request is $state, $merge_state, head $head."
           elif [ "$merge_state" = BEHIND ]; then
